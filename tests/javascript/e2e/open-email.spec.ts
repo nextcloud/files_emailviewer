@@ -30,3 +30,29 @@ test('Opening an email shows it as PDF in the PDF viewer', async ({ page, upload
 	await expect(pdfViewer.locator('.textLayer').getByText(EMAIL_SUBJECT)).toBeVisible({ timeout: 15_000 })
 	await expect(pdfViewer.locator('.textLayer').getByText(EMAIL_BODY)).toBeVisible()
 })
+
+test.describe(() => {
+	// The Files app registers a service worker that controls the page at once,
+	// and in WebKit `page.route` does not see the requests of a page controlled by a service worker.
+	test.use({
+		serviceWorkers: async ({ browserName }, use) => {
+			await use(browserName === 'webkit' ? 'block' : 'allow')
+		},
+	})
+
+	test('Opening an email shows the error of the Viewer when the view fails to load', async ({ page, uploadFile }) => {
+		let isViewChunkRequested = false
+		await page.route(/\/files_emailviewer\/js\/defineEmailViewElement-[^/]*\.chunk\.mjs/, async (route) => {
+			isViewChunkRequested = true
+			await route.abort()
+		})
+		await uploadFile(EMAIL_FILE_NAME, EMAIL)
+		await page.goto('apps/files')
+
+		await page.locator(`[data-cy-files-list-row-name="${EMAIL_FILE_NAME}"] [data-cy-files-list-row-name-link]`).click()
+
+		await expect(page.locator('#viewer').getByText(`Error loading ${EMAIL_FILE_NAME}`)).toBeVisible()
+		await expect(page.locator('#viewer')).not.toHaveClass(/\bicon-loading\b/)
+		expect(isViewChunkRequested).toBe(true)
+	})
+})
