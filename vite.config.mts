@@ -5,6 +5,7 @@
 import { createAppConfig } from '@nextcloud/vite-config'
 
 export default createAppConfig({
-	main: 'src/main.js',
+	'init-35-and-before': 'src/init-35-and-before.js',
+	'init-36-and-later': 'src/init-36-and-later.ts',
 	'render-frame': 'src/render-frame.ts',
 })
