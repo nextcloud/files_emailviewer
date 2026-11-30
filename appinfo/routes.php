@@ -7,4 +7,5 @@ declare(strict_types=1);
 
 return ['routes' => [
 	['name' => 'page#getRenderFramePage', 'url' => '/render-frame-page', 'verb' => 'GET'],
+	['name' => 'page#getPdfViewerPage', 'url' => '/pdf-viewer-page', 'verb' => 'GET'],
 ]];

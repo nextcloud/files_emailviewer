@@ -22,7 +22,7 @@ async function start() {
 	})
 	await waitOnNextcloud(ip)
 	// Configuring in this process makes vendored apps use the branch of the started server
-	await configureNextcloud(['viewer', 'files_pdfviewer', 'files_emailviewer'])
+	await configureNextcloud(['viewer', 'files_emailviewer'])
 	// Playwright waits for this line before running tests (see `webServer.wait` in playwright.config.ts)
 	console.log(NEXTCLOUD_CONFIGURED_MESSAGE)
 }

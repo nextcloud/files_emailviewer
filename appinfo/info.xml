@@ -10,12 +10,12 @@
     <summary>View .msg and .eml files</summary>
     <description><![CDATA[### Email Viewer lets you view `.eml` and `.msg` files in Nextcloud.
 
-It renders the email as a PDF in your browser and opens it in the PDF Viewer.
+It renders the email as a PDF in your browser and shows it with PDF.js.
 
 #### Requirements
 
 - Nextcloud 28 or newer
-- Viewer and PDF Viewer for Nextcloud
+- Viewer for Nextcloud, for Nextcloud 35 and older
 
 #### Installation
 

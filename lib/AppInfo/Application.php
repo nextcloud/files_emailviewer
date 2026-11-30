@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace OCA\Files_EmailViewer\AppInfo;
 
-use OCA\Files_EmailViewer\Listeners\PdfViewerCspListener;
 use OCA\Files_EmailViewer\Listeners\RegisterViewerHandler35AndBeforeListener;
 use OCA\Files_EmailViewer\Listeners\RegisterViewerHandler36AndLaterListener;
 use OCA\Viewer\Event\LoadViewer;
@@ -19,7 +18,6 @@ use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
 use OCP\AppFramework\Http\Events\BeforeTemplateRenderedEvent;
 use OCP\IConfig;
-use OCP\Security\CSP\AddContentSecurityPolicyEvent;
 use OCP\Server;
 
 class Application extends App implements IBootstrap {
@@ -39,8 +37,6 @@ class Application extends App implements IBootstrap {
 			// The viewer of the server, which is on every page.
 			$context->registerEventListener(BeforeTemplateRenderedEvent::class, RegisterViewerHandler36AndLaterListener::class);
 		}
-		$context->registerEventListener(BeforeTemplateRenderedEvent::class, PdfViewerCspListener::class);
-		$context->registerEventListener(AddContentSecurityPolicyEvent::class, PdfViewerCspListener::class);
 	}
 
 	public function boot(IBootContext $context): void {

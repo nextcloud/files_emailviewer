@@ -25,8 +25,8 @@ test('Opening an email shows it as PDF in the PDF viewer', async ({ page, upload
 
 	await page.locator(`[data-cy-files-list-row-name="${EMAIL_FILE_NAME}"] [data-cy-files-list-row-name-link]`).click()
 
-	// The PDF viewer shows the PDF in an iframe from a `blob:` URL, which the Content Security Policy has to allow.
-	const pdfViewer = page.frameLocator('iframe[src*="files_pdfviewer"]')
+	// the PDF.js viewer in the frame of src/views/EmailView.vue
+	const pdfViewer = page.frameLocator('iframe.email-view__pdf-viewer-frame')
 	await expect(pdfViewer.locator('.textLayer').getByText(EMAIL_SUBJECT)).toBeVisible({ timeout: 15_000 })
 	await expect(pdfViewer.locator('.textLayer').getByText(EMAIL_BODY)).toBeVisible()
 })

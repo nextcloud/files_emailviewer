@@ -12,64 +12,22 @@ npm ci
 npm run build
 ```
 
+### Updating PDF.js
+
+1. Update `pdfjs-dist` in `package.json`.
+2. Run `npm install`, which fetches the release of the new version.
+3. Run `npm run generate:pdf-viewer-page`, review the changes of `templates/pdf-viewer-page.php`, and commit it.
+
 ## How an email is rendered
 
-Email Viewer converts an email to a PDF in the browser and shows the PDF in the PDF Viewer.
-The conversion has four steps:
+Email Viewer converts an email to a PDF in the browser and shows the PDF in the default viewer of PDF.js.
+It has five steps:
 
 1. **Extract**: reads the body, metadata and attachments of the email.
 2. **Transform**: sanitizes the HTML body and embeds its inline images.
 3. **Present**: adds a header with the metadata and a list of the attachments.
 4. **Render**: lays the email out and draws it into a PDF with SnapDOM, in a separate render page.
-
-### Sequence
-
-```mermaid
-sequenceDiagram
-	actor User
-	box rgba(70, 186, 97, 0.22) Files: backend
-		participant Files as Files
-	end
-	box rgba(70, 186, 97, 0.12) Email Viewer: backend
-		participant RenderPageController as Render page controller
-	end
-	box rgba(128, 128, 128, 0.12) Viewer: frontend
-		participant Viewer as Viewer app
-	end
-	box rgba(0, 130, 201, 0.12) Email Viewer: frontend
-		participant App as Email Viewer
-		participant RenderPage as Render page<br/>iframe
-		participant EmailFrame as Email frame<br/>iframe without scripts
-	end
-	box rgba(0, 130, 201, 0.22) Email Viewer: frontend, SnapDOM library
-		participant Snapdom as SnapDOM and its PDF plugin
-		participant PluginFrame as Frame of the PDF plugin<br/>iframe without scripts
-	end
-
-	User->>Viewer: opens an email
-	Viewer->>App: shows the email
-	App->>Files: loads the email file
-	Files-->>App: email file
-
-	Note over App: extract, transform, present
-
-	App->>RenderPage: opens the render page
-	RenderPage->>RenderPageController: loads the page and its script
-	RenderPageController-->>RenderPage: page with a strict Content Security Policy
-	RenderPage-->>App: ready
-
-	App->>RenderPage: renders the email
-	RenderPage->>EmailFrame: lays the email out
-	RenderPage->>Snapdom: draws the email into a PDF
-	Snapdom->>EmailFrame: captures the email as an image
-	Snapdom->>PluginFrame: measures the text and links of the capture
-	Snapdom-->>RenderPage: PDF
-	RenderPage-->>App: PDF
-	App->>RenderPage: closes the render page
-
-	App->>Viewer: opens the PDF
-	Viewer-->>User: shows the PDF
-```
+5. **Show**: shows the PDF in the viewer of PDF.js, in a separate page of the app, `templates/pdf-viewer-page.php`.
 
 ## Tests
 

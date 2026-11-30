@@ -7,12 +7,12 @@ SPDX-License-Identifier: CC0-1.0
 
 [![REUSE status](https://api.reuse.software/badge/github.com/nextcloud/files_emailviewer)](https://api.reuse.software/info/github.com/nextcloud/files_emailviewer)
 
-Email Viewer lets you view `.eml` and `.msg` files in Nextcloud. It renders the email as a PDF in your browser and opens it in the PDF Viewer.
+Email Viewer lets you view `.eml` and `.msg` files in Nextcloud. It renders the email as a PDF in your browser and shows it with PDF.js.
 
 ## Requirements
 
 - Nextcloud 28 or newer
-- Viewer and PDF Viewer for Nextcloud
+- Viewer for Nextcloud, for Nextcloud 35 and older
 
 ## Installation
 

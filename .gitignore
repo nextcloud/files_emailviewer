@@ -13,3 +13,4 @@
 /vendor/
 /.vitest/
 /tests/output
+/pdfjs-legacy-dist/

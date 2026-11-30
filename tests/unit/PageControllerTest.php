@@ -87,6 +87,32 @@ class PageControllerTest extends TestCase {
 		);
 	}
 
+	public function testPdfViewerSendsOnlyWhatPdfjsNeeds(): void {
+		$this->config->method('getSystemValueString')
+			->with('version')
+			->willReturn('34.0.0.0');
+		$this->nonceManager->method('getNonce')
+			->willReturn('a-nonce');
+		$response = $this->pageController->getPdfViewerPage();
+		$cspMiddleware = Server::get(CSPMiddleware::class);
+		$response = $cspMiddleware->afterController($this->pageController, 'getPdfViewerPage', $response);
+
+		$this->assertEquals(
+			"default-src 'none';"
+			. "base-uri 'none';"
+			. "manifest-src 'self';"
+			. "script-src 'strict-dynamic' 'nonce-a-nonce' 'wasm-unsafe-eval';"
+			. "style-src 'self' 'unsafe-inline';"
+			. "img-src 'self' data: blob:;"
+			. "font-src 'self' data:;"
+			. "connect-src 'self';"
+			. "frame-ancestors 'self';"
+			. "worker-src 'self';"
+			. "form-action 'none'",
+			$response->getHeaders()['Content-Security-Policy'],
+		);
+	}
+
 	public function testRenderDecodesTheNonceBeforeNextcloud30(): void {
 		$this->config->method('getSystemValueString')
 			->with('version')

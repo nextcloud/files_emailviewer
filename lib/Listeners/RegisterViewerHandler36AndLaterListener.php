@@ -34,7 +34,7 @@ class RegisterViewerHandler36AndLaterListener implements IEventListener {
 		if ($response->getRenderAs() === TemplateResponse::RENDER_AS_ERROR) {
 			return;
 		}
-		// The render page of this app does not open files.
+		// The pages of this app, the render page and the page of the PDF.js viewer, do not open files.
 		if ($response->getApp() === Application::APP_ID) {
 			return;
 		}

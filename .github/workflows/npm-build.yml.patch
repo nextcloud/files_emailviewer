@@ -1,10 +1,11 @@
 --- a/.github/workflows/npm-build.yml
 +++ b/.github/workflows/npm-build.yml
-@@ -42,6 +42,7 @@
+@@ -42,6 +42,8 @@
                - 'tsconfig.json'
                - '**.js'
                - '**.ts'
 +              - '**.mts'
                - '**.vue'
++              - 'templates/pdf-viewer-page.php'
  
    build:

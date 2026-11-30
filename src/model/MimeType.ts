@@ -5,4 +5,3 @@
 
 export const EML_MIME_TYPE = 'message/rfc822'
 export const MSG_MIME_TYPE = 'application/vnd.ms-outlook'
-export const PDF_MIME_TYPE = 'application/pdf'

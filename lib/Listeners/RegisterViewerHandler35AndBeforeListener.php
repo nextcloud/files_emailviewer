@@ -24,7 +24,8 @@ class RegisterViewerHandler35AndBeforeListener implements IEventListener {
 			Util::addScript(
 				Application::APP_ID,
 				'files_emailviewer-init-35-and-before',
-				'files_pdfviewer'
+				// after the script of the Viewer, as it registers the handler at `OCA.Viewer`
+				'viewer'
 			);
 		}
 	}
