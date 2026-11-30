@@ -23,8 +23,7 @@ jobs:
     runs-on: ubuntu-latest-low
 
     outputs:
-      branch-min: ${{ steps.versions.outputs.branches-min }}
-      branch-max: ${{ steps.versions.outputs.branches-max }}
+      branches: ${{ steps.branches.outputs.branches }}
 
     steps:
       - name: Checkout app
@@ -36,6 +35,17 @@ jobs:
         id: versions
         uses: nextcloud-libraries/nextcloud-version-matrix@cd0211ffcef1065e2020cd579e4843b8746e7a58 # v1.3.3
 
+      # The branches of the min and max supported version, and of the last version with the Viewer app (35)
+      # and the first with the viewer of the server (36), see lib/AppInfo/Application.php.
+      # The version matrix lists the branches in order, with master for a version without a stable branch yet.
+      - name: Select server branches
+        id: branches
+        env:
+          BRANCHES: ${{ steps.versions.outputs.branches }}
+        run: |
+          branches=$(jq --compact-output '. as $branches | map(select(IN($branches[0], "stable35", "stable36", $branches[-1])))' <<< "$BRANCHES")
+          echo "branches=$branches" >> "$GITHUB_OUTPUT"
+
   test:
     runs-on: ubuntu-latest
 
@@ -45,7 +55,7 @@ jobs:
       # do not stop on another job's failure
       fail-fast: false
       matrix:
-        server-branch: ['${{ needs.matrix.outputs.branch-min }}', '${{ needs.matrix.outputs.branch-max }}']
+        server-branch: ${{ fromJSON(needs.matrix.outputs.branches) }}
 
     name: e2e ${{ matrix.server-branch }}
 
