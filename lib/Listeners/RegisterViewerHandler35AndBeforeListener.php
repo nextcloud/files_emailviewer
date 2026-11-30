@@ -18,12 +18,12 @@ use OCP\Util;
 /**
  * @template-implements IEventListener<LoadViewer|Event>
  */
-class LoadViewerListener implements IEventListener {
+class RegisterViewerHandler35AndBeforeListener implements IEventListener {
 	public function handle(Event $event): void {
 		if ($event instanceof LoadViewer) {
 			Util::addScript(
 				Application::APP_ID,
-				'files_emailviewer-main',
+				'files_emailviewer-init-35-and-before',
 				'files_pdfviewer'
 			);
 		}

@@ -40,14 +40,19 @@ test.describe(() => {
 		},
 	})
 
+	// On Nextcloud 36 and up, the viewer of the server shows the error when `onInit` of the handler fails.
+	// The Viewer app of Nextcloud 35 and older needs src/EmailViewVue2Adapter.ts to report it.
 	test('Opening an email shows the error of the Viewer when the view fails to load', async ({ page, uploadFile }) => {
 		let isViewChunkRequested = false
-		await page.route(/\/files_emailviewer\/js\/defineEmailViewElement-[^/]*\.chunk\.mjs/, async (route) => {
+		await page.route(/\/files_emailviewer\/js\/defineEmailViewElement35AndBefore-[^/]*\.chunk\.mjs/, async (route) => {
 			isViewChunkRequested = true
 			await route.abort()
 		})
 		await uploadFile(EMAIL_FILE_NAME, EMAIL)
 		await page.goto('apps/files')
+
+		const version = await page.evaluate(() => (window as unknown as { OC: { config: { version: string } } }).OC.config.version)
+		test.skip(parseInt(version) >= 36, 'The viewer of Nextcloud 36 and up handles the error')
 
 		await page.locator(`[data-cy-files-list-row-name="${EMAIL_FILE_NAME}"] [data-cy-files-list-row-name-link]`).click()
 
