@@ -9,15 +9,18 @@ declare(strict_types=1);
 
 namespace OCA\Files_EmailViewer\AppInfo;
 
-use OCA\Files_EmailViewer\Listeners\LoadViewerListener;
 use OCA\Files_EmailViewer\Listeners\PdfViewerCspListener;
+use OCA\Files_EmailViewer\Listeners\RegisterViewerHandler35AndBeforeListener;
+use OCA\Files_EmailViewer\Listeners\RegisterViewerHandler36AndLaterListener;
 use OCA\Viewer\Event\LoadViewer;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
 use OCP\AppFramework\Http\Events\BeforeTemplateRenderedEvent;
+use OCP\IConfig;
 use OCP\Security\CSP\AddContentSecurityPolicyEvent;
+use OCP\Server;
 
 class Application extends App implements IBootstrap {
 	public const APP_ID = 'files_emailviewer';
@@ -27,7 +30,15 @@ class Application extends App implements IBootstrap {
 	}
 
 	public function register(IRegistrationContext $context): void {
-		$context->registerEventListener(LoadViewer::class, LoadViewerListener::class);
+		// `ServerVersion` is only available from Nextcloud 31 and `Util::getVersion` is deprecated since then.
+		$is35AndBefore = version_compare(Server::get(IConfig::class)->getSystemValueString('version'), '36', '<');
+		if ($is35AndBefore) {
+			// The Viewer app, which loads the scripts of its handlers when it is used.
+			$context->registerEventListener(LoadViewer::class, RegisterViewerHandler35AndBeforeListener::class);
+		} else {
+			// The viewer of the server, which is on every page.
+			$context->registerEventListener(BeforeTemplateRenderedEvent::class, RegisterViewerHandler36AndLaterListener::class);
+		}
 		$context->registerEventListener(BeforeTemplateRenderedEvent::class, PdfViewerCspListener::class);
 		$context->registerEventListener(AddContentSecurityPolicyEvent::class, PdfViewerCspListener::class);
 	}
