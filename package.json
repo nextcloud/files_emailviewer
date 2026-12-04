@@ -37,7 +37,7 @@
     "@nextcloud/vue": "^8.41.0",
     "@zumer/snapdom": "^3.5.0",
     "@zumer/snapdom-plugins": "^4.0.2",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.1",
     "postal-mime": "^4.0.11",
     "vue": "^2.7.16"
   },
