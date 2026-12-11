@@ -1,9 +1,12 @@
 { "translations": {
     "Email Viewer" : "مستعرض البريد الالكتروني",
     "View .msg and .eml files" : "عرض ملفات .msg و .eml  ",
+    "The email cannot be shown" : "تعذّر عرض البريد الإلكتروني",
     "Attachments" : "المُرفَقات",
+    "unnamed" : "بلا اسم",
     "From" : "مِن :",
     "Subject" : "الموضوع",
+    "(no subject)" : "(بدون موضوع)",
     "To" : "إلى :",
     "Cc" : "نسخة كربونية Cc",
     "Date" : "التاريخ"
