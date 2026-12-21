@@ -6,8 +6,8 @@ c19a590abea036b5134419d8a045539a lint-eslint.yml
 6c63eedb9f4175449690e032773cc308 lint-info-xml.yml
 4c8f561064a4c5401b533ff1999841c7 lint-php-cs.yml
 4cc11b792c378c4bf40c6027616a8913 lint-php.yml
-0441cd166b1c20603bf5d305583d01fb npm-audit-fix.yml
-09afbe83ba75ae9929eccb6e3b45d1a8 npm-build.yml
+f94c5292616cf9a0ae7d8224f81cd8f0 npm-audit-fix.yml
+24eeefce30ee7ccc4c1b14c41b8adbeb npm-build.yml
 8354963ed4fb8e953c7487887cf8b839 phpunit-sqlite.yml
 c0309c46b2599b0b071961a28fa3e3e8 pr-feedback.yml
 c4c305e03337fe5ca5788619d2194b96 psalm-matrix.yml
