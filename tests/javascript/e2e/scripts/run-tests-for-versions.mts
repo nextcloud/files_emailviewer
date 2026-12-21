@@ -30,7 +30,7 @@ if (mode === 'min') {
 
 const failedBranches: string[] = []
 for (const version of versions) {
-	const branch = getBranchForVersion(version)
+	const branch = await getBranchForVersion(version)
 	console.log(`\nRunning Playwright tests against ${branch}…`)
 	const { status } = spawnSync('npm', ['run', 'test:e2e', '--', ...playwrightArgs], {
 		stdio: 'inherit',
