@@ -63,6 +63,10 @@ export function sanitizeEmail(email: ExtractedEmail): SanitizedEmail {
 export function sanitizeHtml(html: string, inline: InlineMailAttachment[]): SanitizedHtml {
 	const cidResolver = new ContentIdResolver(inline)
 	const content = createPurify(cidResolver).sanitize(html, CONFIG)
+	// DOMPurify returns null when the browser parses the HTML into a document without a body, which it should never do.
+	if (content === null) {
+		throw new Error('Sanitizing the HTML body failed, as it could not be parsed')
+	}
 	return { content, unusedInline: cidResolver.unused() }
 }
 
