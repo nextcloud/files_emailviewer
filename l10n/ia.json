@@ -1,4 +1,5 @@
 { "translations": {
-    "Attachments" : "Attachamentos"
+    "Attachments" : "Attachamentos",
+    "Date" : "Data"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }
