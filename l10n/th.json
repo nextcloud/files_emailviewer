@@ -1,5 +1,8 @@
 { "translations": {
     "Attachments" : "ไฟล์แนบ",
+    "From" : "ตั้งแต่",
+    "Subject" : "หัวข้อ",
+    "To" : "ถึง",
     "Date" : "วันที่"
 },"pluralForm" :"nplurals=1; plural=0;"
 }
