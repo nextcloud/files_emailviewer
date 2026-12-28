@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import type { Page } from '@playwright/test'
+
 import { expect } from '@playwright/test'
 import { test } from './support/fixtures.ts'
 
@@ -25,10 +27,7 @@ test('Opening an email shows it as PDF in the PDF viewer', async ({ page, upload
 
 	await page.locator(`[data-cy-files-list-row-name="${EMAIL_FILE_NAME}"] [data-cy-files-list-row-name-link]`).click()
 
-	// The PDF viewer shows the PDF in an iframe from a `blob:` URL, which the Content Security Policy has to allow.
-	const pdfViewer = page.frameLocator('iframe[src*="files_pdfviewer"]')
-	await expect(pdfViewer.locator('.textLayer').getByText(EMAIL_SUBJECT)).toBeVisible({ timeout: 15_000 })
-	await expect(pdfViewer.locator('.textLayer').getByText(EMAIL_BODY)).toBeVisible()
+	await expectEmailInPdfViewer(page)
 })
 
 test.describe(() => {
@@ -38,6 +37,24 @@ test.describe(() => {
 		serviceWorkers: async ({ browserName }, use) => {
 			await use(browserName === 'webkit' ? 'block' : 'allow')
 		},
+	})
+
+	// The Files app decides when it lists a file whether the viewer can open it, and downloads the file otherwise.
+	test('Opening an email shows it as PDF when the script that registers the handler loads slowly', async ({ page, uploadFile }) => {
+		let isInitScriptRequested = false
+		await page.route(/\/files_emailviewer\/js\/files_emailviewer-init-[^/]*\.mjs/, async (route) => {
+			isInitScriptRequested = true
+			// long enough for the Files app to list the files, if it does not wait for the script
+			await new Promise((resolve) => setTimeout(resolve, 2_000))
+			await route.continue()
+		})
+		await uploadFile(EMAIL_FILE_NAME, EMAIL)
+		await page.goto('apps/files')
+
+		await page.locator(`[data-cy-files-list-row-name="${EMAIL_FILE_NAME}"] [data-cy-files-list-row-name-link]`).click()
+
+		await expectEmailInPdfViewer(page)
+		expect(isInitScriptRequested).toBe(true)
 	})
 
 	// On Nextcloud 36 and up, the viewer of the server shows the error when `onInit` of the handler fails.
@@ -61,3 +78,13 @@ test.describe(() => {
 		expect(isViewChunkRequested).toBe(true)
 	})
 })
+
+/**
+ * @param page page with the opened email
+ */
+async function expectEmailInPdfViewer(page: Page): Promise<void> {
+	// The PDF viewer shows the PDF in an iframe from a `blob:` URL, which the Content Security Policy has to allow.
+	const pdfViewer = page.frameLocator('iframe[src*="files_pdfviewer"]')
+	await expect(pdfViewer.locator('.textLayer').getByText(EMAIL_SUBJECT)).toBeVisible({ timeout: 15_000 })
+	await expect(pdfViewer.locator('.textLayer').getByText(EMAIL_BODY)).toBeVisible()
+}
