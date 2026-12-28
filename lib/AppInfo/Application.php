@@ -34,7 +34,9 @@ class Application extends App implements IBootstrap {
 		$is35AndBefore = version_compare(Server::get(IConfig::class)->getSystemValueString('version'), '36', '<');
 		if ($is35AndBefore) {
 			// The Viewer app, which loads the scripts of its handlers when it is used.
-			$context->registerEventListener(LoadViewer::class, RegisterViewerHandler35AndBeforeListener::class);
+			// Lower priority than the listener of the Viewer app, as init scripts run in the order they are added
+			// and the one of the Viewer app creates `OCA.Viewer`.
+			$context->registerEventListener(LoadViewer::class, RegisterViewerHandler35AndBeforeListener::class, -10);
 		} else {
 			// The viewer of the server, which is on every page.
 			$context->registerEventListener(BeforeTemplateRenderedEvent::class, RegisterViewerHandler36AndLaterListener::class);
