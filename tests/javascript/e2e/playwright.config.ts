@@ -9,12 +9,11 @@ export default defineConfig({
 	testDir: '.',
 	outputDir: '../../output/e2e/test-results',
 	forbidOnly: !!process.env.CI,
-	retries: process.env.CI ? 1 : 0,
 	workers: 1,
 	reporter: process.env.CI ? 'github' : [['html', { outputFolder: '../../output/e2e/report' }]],
 	use: {
 		baseURL: 'http://localhost:8089/index.php/',
-		trace: 'on-first-retry',
+		trace: 'retain-on-failure',
 	},
 
 	projects: [
